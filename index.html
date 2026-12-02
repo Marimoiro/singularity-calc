@@ -495,7 +495,8 @@
     if(N<=21) return 20*(N-1)+120;
     if(N<=51) return 16*(N-1)+200;
     if(N<=71) return 10*(N-1)+500;
-    return (N-1)*(N-1-70)+1200;
+    if(N<=101) return (N-1)*(N-1-70)+1200;
+    return 4200*Math.pow(1.1,N-101);
   }
 
   var $=function(id){return document.getElementById(id);};
@@ -511,7 +512,7 @@
   function genSelect(){
     var cur=singSel.value||"10";
     var html='<option value="10">'+t("singOne")+t("op")+fmtLog(reqLog10(10))+t("cp")+'</option>';
-    for(var N=11;N<=100;N++){ html+='<option value="'+N+'">'+t("singPre")+N+t("op")+fmtLog(reqLog10(N))+t("cp")+'</option>'; }
+    for(var N=11;N<=160;N++){ html+='<option value="'+N+'">'+t("singPre")+N+t("op")+fmtLog(reqLog10(N))+t("cp")+'</option>'; }
     singSel.innerHTML=html; singSel.value=cur;
   }
   function applyI18n(){
