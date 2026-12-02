@@ -298,6 +298,7 @@
 (function(){
   "use strict";
   var STORE="revoidle-sing-calc-v2";
+  var PEN25K_BASE=0.1;
   function detectLang(){
     try{ var raw=localStorage.getItem(STORE); if(raw){ var o=JSON.parse(raw); if(o.lang==="ja"||o.lang==="en") return o.lang; } }catch(e){}
     return (navigator.language||navigator.userLanguage||"").toLowerCase().indexOf("ja")===0 ? "ja":"en";
@@ -328,7 +329,7 @@
       rn156:'RN156：<b>1e5000</b> ペナルティを1.1倍軽減',
       rn157:'RN157：<b>1e10000</b> ペナルティを1.2倍軽減',
       pen10k:'<b>1e10000</b> ペナルティ軽減<small>青スパークの /x を入力。緩和なしは1。RN157の設定も反映</small>',
-      pen25k:'<b>1e25000</b> ペナルティ軽減<small>イプシロンツリー A2 の軽減倍率。緩和なしは1。基礎指数 ^0.2</small>',
+      pen25k:'<b>1e25000</b> ペナルティ軽減<small>イプシロンツリー A2 の軽減倍率。緩和なしは1。基礎指数 ^'+PEN25K_BASE+'</small>',
       rank30:'ランク30：<b>1.6e256</b> ペナルティを無効化',
       tree31:'ツリー3.1：<b>1.8e308</b> ペナルティ弱化<small>Lvではなくゲーム内の「/x」の値を入力（昇格など反映済み）。実効指数 = 1 / (1 + 7 / x)。または右のペナルティ欄にゲーム値を直接入力</small>',
       tree32:'ツリー3.2：<b>1e500</b> ペナルティ弱化<small>Lvではなくゲーム内の「/x」の値を入力（昇格など反映済み）。実効指数 = 1 / (1 + 19 / x)。または右のペナルティ欄にゲーム値を直接入力</small>',
@@ -389,7 +390,7 @@
       rn156:'RN156: weaken the <b>1e5000</b> penalty by ×1.1',
       rn157:'RN157: weaken the <b>1e10000</b> penalty by ×1.2',
       pen10k:'<b>1e10000</b> penalty reduction<small>Enter the Blue Spark /x value; 1 means none. Includes RN157.</small>',
-      pen25k:'<b>1e25000</b> penalty reduction<small>Epsilon Tree A2 reduction. 1 means none; base ^0.2.</small>',
+      pen25k:'<b>1e25000</b> penalty reduction<small>Epsilon Tree A2 reduction. 1 means none; base ^'+PEN25K_BASE+'.</small>',
       rank30:'Rank 30: remove the <b>1.6e256</b> penalty',
       tree31:'Tree 3.1: weaken <b>1.8e308</b><small>enter the in-game "/x" value, not the level (ascensions are included). Eff. exp = 1 / (1 + 7 / x). Or type the game value in the Penalty box</small>',
       tree32:'Tree 3.2: weaken <b>1e500</b><small>enter the in-game "/x" value, not the level (ascensions are included). Eff. exp = 1 / (1 + 19 / x). Or type the game value in the Penalty box</small>',
@@ -584,7 +585,7 @@
     var blue=parseFloat(mit10k.value); if(!isFinite(blue)||blue<1) blue=1;
     var auto10k=1/(1+49/(blue*(rn157.checked?1.2:1)));
     var l128=parseInt(rn128.value,10); if(!isFinite(l128)||l128<0) l128=0; if(l128>10) l128=10;
-    return {relic69:r69, singCnt:sc, virus:vir, otherPen:op, rn126:rn126.checked, rn127:rn127.checked, rank30:rank30.checked, rn156:rn156.checked, pen10k:auto10k, pen25k:treeAuto(0.2,mit25k), rn128:l128,
+    return {relic69:r69, singCnt:sc, virus:vir, otherPen:op, rn126:rn126.checked, rn127:rn127.checked, rank30:rank30.checked, rn156:rn156.checked, pen10k:auto10k, pen25k:treeAuto(PEN25K_BASE,mit25k), rn128:l128,
             tree31:t31, tree32:t32, tree62:t62};
   }
   function targetLog(){
@@ -691,7 +692,7 @@
       var o=JSON.parse(raw);
       FIELDS.forEach(function(id){ if(o[id]!=null && $(id)) $(id).value=o[id]; });
       // 旧バージョンの実効指数は、再現可能な範囲で軽減倍率に変換する。
-      [["pen25k","mit25k",0.2]].forEach(function(pair){
+      [["pen25k","mit25k",PEN25K_BASE]].forEach(function(pair){
         var v=Number(o[pair[0]]);
         if(o[pair[1]]==null && o[pair[0]]!=null && o[pair[0]]!=="" && v>=pair[2] && v<1) $(pair[1]).value=String((1/pair[2]-1)*v/(1-v));
       });
