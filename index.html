@@ -179,6 +179,10 @@
         <div class="ctl"><label class="chk"><input type="checkbox" id="rn128chk">MAX</label><input type="number" id="rn128" value="0" min="0" max="10" step="1"><span class="u">Lv</span></div>
       </div>
       <div class="mrow">
+        <div class="t" data-i18n-html="rank30"></div>
+        <div class="ctl"><label class="tog"><input type="checkbox" id="rank30"><span class="sl"></span></label></div>
+      </div>
+      <div class="mrow">
         <div class="t" data-i18n-html="tree31"></div>
         <div class="ctl2">
           <div class="cirow"><label data-i18n="treeVal">ツリーの値</label><input type="number" id="tree31" value="1" min="1" step="any"><span class="u">/x</span></div>
@@ -198,6 +202,18 @@
           <div class="cirow"><label data-i18n="treeVal">ツリーの値</label><input type="number" id="tree62" value="1" min="1" step="any"><span class="u">/x</span></div>
           <div class="cirow"><label data-i18n="treePen">ペナルティ</label><input type="number" id="tree62ov" value="" min="0" step="any" placeholder="auto"><span class="u">^</span></div>
         </div>
+      </div>
+      <div class="mrow">
+        <div class="t" data-i18n-html="rn156"></div>
+        <div class="ctl"><label class="tog"><input type="checkbox" id="rn156"><span class="sl"></span></label></div>
+      </div>
+      <div class="mrow">
+        <div class="t" data-i18n-html="pen10k"></div>
+        <div class="ctl"><input type="number" id="pen10k" value="" min="0" max="1" step="any" placeholder="0.1"><span class="u">^</span></div>
+      </div>
+      <div class="mrow">
+        <div class="t" data-i18n-html="pen25k"></div>
+        <div class="ctl"><input type="number" id="pen25k" value="" min="0" max="1" step="any" placeholder="0.1"><span class="u">^</span></div>
       </div>
       <div class="mrow">
         <div class="t" data-i18n-html="otherPenL"></div>
@@ -304,9 +320,13 @@
       rn126:'RN126：<b>1e50</b> ペナルティを無効化<small>原子獲得量 ^0.833 → 無効</small>',
       rn127:'RN127：<b>1.4e154</b> ペナルティを無効化<small>原子獲得量 ^0.847 → 無効</small>',
       rn128:'RN128：<b>1e10</b> ペナルティ弱化<small>指数 = 0.5 + 0.05×Lv（Lv10で無効）</small>',
-      tree31:'ツリー3.1：<b>1.8e308</b> ペナルティ弱化<small>ツリー表記の値 x を入力。実効指数 = 0.12 / (2 − x)。または右のペナルティ欄にゲーム値を直接入力</small>',
-      tree32:'ツリー3.2：<b>1e500</b> ペナルティ弱化<small>ツリー表記の値 x を入力。実効指数 = 0.05 / (2 − x)。または右のペナルティ欄にゲーム値を直接入力</small>',
-      tree62:'ツリー6.2：<b>1e1000</b> ペナルティ弱化<small>ツリー表記の値 x を入力。実効指数 = 0.033 / (2 − x)。または右のペナルティ欄にゲーム値を直接入力</small>',
+      rn156:'RN156：<b>1e5000</b> ペナルティを1.1倍軽減',
+      pen10k:'<b>1e10000</b> の実効指数<small>青スパーク・RN157 適用後のゲーム表示を入力。空欄は暫定 ^0.1</small>',
+      pen25k:'<b>1e25000</b> の実効指数<small>イプシロンツリー A2 適用後のゲーム表示を入力。空欄は ^0.1</small>',
+      rank30:'ランク30：<b>1.6e256</b> ペナルティを無効化',
+      tree31:'ツリー3.1：<b>1.8e308</b> ペナルティ弱化<small>ツリー表記の値 x を入力。実効指数 = 1 / (1 + 7 / x)。または右のペナルティ欄にゲーム値を直接入力</small>',
+      tree32:'ツリー3.2：<b>1e500</b> ペナルティ弱化<small>ツリー表記の値 x を入力。実効指数 = 1 / (1 + 19 / x)。または右のペナルティ欄にゲーム値を直接入力</small>',
+      tree62:'ツリー6.2：<b>1e1000</b> ペナルティ弱化<small>ツリー表記の値 x を入力。実効指数 = 1 / (1 + 29 / x)。または右のペナルティ欄にゲーム値を直接入力</small>',
       treeVal:"ツリーの値", treePen:"ペナルティ",
       otherPenL:'その他のペナルティ<small>アトム量1から常時 原子獲得量^この値（既定1＝効果なし）。用途に応じて手動で追加</small>',
       c4:"バフ（強化）",
@@ -324,7 +344,7 @@
       segFoot:"アトム量が閾値を超えるたびに「原子獲得量」が累乗され、実効レートが下がります。軽減設定を有効にすると該当区間のペナルティが緩みます。",
       copyBtn:"設定と結果をコピー", copied:"コピーしました ✓",
       ci:"計算モデルと前提",
-      modelP:'アトムは毎秒 ×a になるので、<b>1秒で log₁₀(a) 桁</b>増えます。到達時間 ≈ <b>伸ばす桁数 ÷ (増える桁/秒)</b>。<br>ざっくり見積もり: 倍率を <b>10倍</b>にすると増える桁/秒が <b>+1</b>（例 3→4桁/秒）。「1桁/秒 増やすには倍率×10」という感覚です。<br>ペナルティもバフも全部 <b>掛け算</b>で指数にかかります（増える桁/秒 = log₁₀(特異点倍率) × E）。閾値を超えて E が小さくなるほど遅くなります。<br>式で書くと: <code style="all:unset;color:var(--acc2)">t = log₁₀(目標/現在) ÷ log₁₀(a)</code>、実効レート <code style="all:unset;color:var(--acc2)">a = B^E</code>（B＝特異点倍率、E＝その地点で有効な全指数の積）。<br>※ ツリー弱化の計算式は不明なため <b>仮の式</b> です。正確に合わせたいときは、ゲーム表示の実効指数を各ツリーの「ペナルティ」欄に直接入力してください。<br><span class="pill">前提</span> ベース獲得量は周回中一定。サクリファイスダスト・拡散力系は未反映。必要アトム量は wiki の区間式に基づく近似値。',
+      modelP:'アトムは毎秒 ×a になるので、<b>1秒で log₁₀(a) 桁</b>増えます。到達時間 ≈ <b>伸ばす桁数 ÷ (増える桁/秒)</b>。<br>ざっくり見積もり: 倍率を <b>10倍</b>にすると増える桁/秒が <b>+1</b>（例 3→4桁/秒）。「1桁/秒 増やすには倍率×10」という感覚です。<br>ペナルティもバフも全部 <b>掛け算</b>で指数にかかります（増える桁/秒 = log₁₀(特異点倍率) × E）。閾値を超えて E が小さくなるほど遅くなります。<br>式で書くと: <code style="all:unset;color:var(--acc2)">t = log₁₀(目標/現在) ÷ log₁₀(a)</code>、実効レート <code style="all:unset;color:var(--acc2)">a = B^E</code>（B＝特異点倍率、E＝その地点で有効な全指数の積）。<br>※ ツリー弱化は Wiki の式を使用します。ゲーム表示の実効指数を直接入力することもできます。1e1000・1e3000・1e5000 の基礎指数は日英 Wiki の値のうち高い方を暫定採用しています。RN157・青スパーク・イプシロンツリー A2 はゲーム内の実効指数を直接入力してください。<br><span class="pill">前提</span> ベース獲得量は周回中一定。サクリファイスダスト・拡散力系は未反映。必要アトム量は wiki の区間式に基づく近似値。',
       srcP:'出典: <a href="https://wikiwiki.jp/revoidle/Singularity" target="_blank" rel="noopener">特異点</a> / <a href="https://wikiwiki.jp/revoidle/Minerals/%E4%B8%80%E8%A6%A7" target="_blank" rel="noopener">精錬ノード一覧</a>',
       disclaimer:"免責事項: 本ツールはあくまでシミュレーターです。ゲーム内の数値の丸め・仕様変更・入力値の誤差などにより、実際とは値が異なる場合があります。本ツールの利用によって生じたいかなる不利益・損害についても、作者は一切の責任を負いません。",
       reqAtoms:"必要アトム量 ≈ ",
@@ -360,9 +380,13 @@
       rn126:'RN126: nullify the <b>1e50</b> penalty<small>atom gain ^0.833 → off</small>',
       rn127:'RN127: nullify the <b>1.4e154</b> penalty<small>atom gain ^0.847 → off</small>',
       rn128:'RN128: weaken the <b>1e10</b> penalty<small>exp = 0.5 + 0.05×Lv (off at Lv10)</small>',
-      tree31:'Tree 3.1: weaken <b>1.8e308</b><small>enter the tree "/x" value. Eff. exp = 0.12 / (2 − x). Or type the game value in the Penalty box</small>',
-      tree32:'Tree 3.2: weaken <b>1e500</b><small>enter the tree "/x" value. Eff. exp = 0.05 / (2 − x). Or type the game value in the Penalty box</small>',
-      tree62:'Tree 6.2: weaken <b>1e1000</b><small>enter the tree "/x" value. Eff. exp = 0.033 / (2 − x). Or type the game value in the Penalty box</small>',
+      rn156:'RN156: weaken the <b>1e5000</b> penalty by ×1.1',
+      pen10k:'<b>1e10000</b> effective exponent<small>Enter the in-game value after Blue Spark and RN157; blank uses provisional ^0.1</small>',
+      pen25k:'<b>1e25000</b> effective exponent<small>Enter the in-game value after Epsilon Tree A2; blank uses ^0.1</small>',
+      rank30:'Rank 30: remove the <b>1.6e256</b> penalty',
+      tree31:'Tree 3.1: weaken <b>1.8e308</b><small>enter the tree "/x" value. Eff. exp = 1 / (1 + 7 / x). Or type the game value in the Penalty box</small>',
+      tree32:'Tree 3.2: weaken <b>1e500</b><small>enter the tree "/x" value. Eff. exp = 1 / (1 + 19 / x). Or type the game value in the Penalty box</small>',
+      tree62:'Tree 6.2: weaken <b>1e1000</b><small>enter the tree "/x" value. Eff. exp = 1 / (1 + 29 / x). Or type the game value in the Penalty box</small>',
       treeVal:"Tree value", treePen:"Penalty",
       otherPenL:'Other penalty<small>always from atom 1: atom gain ^this (default 1 = no effect). Add manually as needed</small>',
       c4:"Buffs",
@@ -380,7 +404,7 @@
       segFoot:"Each time atoms cross a threshold, atom gain is raised to a power and the effective rate drops. Enabling a mitigation eases that segment's penalty.",
       copyBtn:"Copy settings & result", copied:"Copied ✓",
       ci:"Model & assumptions",
-      modelP:'Atoms become ×a per second, so you gain <b>log₁₀(a) digits per second</b>. Time ≈ <b>digits to grow ÷ digits-per-sec</b>.<br>Rough rule: ×<b>10</b> on the multiplier adds <b>+1</b> digit/sec (e.g. 3→4/sec) — one more digit/sec costs a 10× multiplier.<br>Penalties and buffs are all <b>multiplication</b> on the exponent (digits/sec = log₁₀(sing. mult) × E). The smaller E gets past each threshold, the slower it goes.<br>As a formula: <code style="all:unset;color:var(--acc2)">t = log₁₀(target/current) ÷ log₁₀(a)</code>, effective rate <code style="all:unset;color:var(--acc2)">a = B^E</code> (B = sing. multiplier, E = product of active exponents).<br>* The tree-weaken formula is unknown, so it is a <b>tentative formula</b>. For accuracy, type the in-game effective exponent into the Penalty box of each tree.<br><span class="pill">Assumes</span> base gain constant per run; sacrifice-dust / spread buffs not modeled; required atoms approximated from wiki formulas.',
+      modelP:'Atoms become ×a per second, so you gain <b>log₁₀(a) digits per second</b>. Time ≈ <b>digits to grow ÷ digits-per-sec</b>.<br>Rough rule: ×<b>10</b> on the multiplier adds <b>+1</b> digit/sec (e.g. 3→4/sec) — one more digit/sec costs a 10× multiplier.<br>Penalties and buffs are all <b>multiplication</b> on the exponent (digits/sec = log₁₀(sing. mult) × E). The smaller E gets past each threshold, the slower it goes.<br>As a formula: <code style="all:unset;color:var(--acc2)">t = log₁₀(target/current) ÷ log₁₀(a)</code>, effective rate <code style="all:unset;color:var(--acc2)">a = B^E</code> (B = sing. multiplier, E = product of active exponents).<br>* Tree weakening uses the Japanese Wiki formula; the in-game exponent can also be entered directly. Where the wikis differ, the higher base exponent is provisional. Enter the in-game effective exponents for RN157, Blue Spark and Epsilon Tree A2.<br><span class="pill">Assumes</span> base gain constant per run; sacrifice-dust / spread buffs not modeled; required atoms approximated from wiki formulas.',
       srcP:'Source: <a href="https://wikiwiki.jp/revoidle/Singularity" target="_blank" rel="noopener">Singularity</a> / <a href="https://wikiwiki.jp/revoidle/Minerals/%E4%B8%80%E8%A6%A7" target="_blank" rel="noopener">Refine nodes</a>',
       disclaimer:"Disclaimer: This is only a simulator. Actual values may differ due to in-game rounding, spec changes, or input errors. The author accepts no liability whatsoever for any loss or disadvantage arising from use of this tool.",
       reqAtoms:"Required atoms ≈ ",
@@ -410,14 +434,20 @@
       {log:10,      e:rn128,     kind:"pen", tag:"RN128"},
       {log:50,      e:s.rn126?1:0.833, kind:"pen", tag:"RN126"},
       {log:154.146, e:s.rn127?1:0.847, kind:"pen", tag:"RN127"},
-      {log:256.204, e:0.714,     kind:"pen", tag:""},
+      {log:256.204, e:s.rank30?1:0.714, kind:"pen", tag:""},
       {log:308.255, e:s.tree31,  kind:"pen", tag:t("tagT31")},
       {log:500,     e:s.tree32,  kind:"pen", tag:t("tagT32")},
       {log:1000,    e:s.tree62,  kind:"pen", tag:t("tagT62")},
       {log:2000,    e:0.5,       kind:"pen", tag:""},
-      {log:3000,    e:0.333,     kind:"pen", tag:""},
-      {log:5000,    e:0.2,       kind:"pen", tag:""},
-      {log:10000,   e:0.1,       kind:"pen", tag:""}
+      {log:3000,    e:2/3,       kind:"pen", tag:""},
+      {log:5000,    e:s.rn156 ? 1/ (1 + 1/1.1) : 0.5, kind:"pen", tag:"RN156"},
+      {log:10000,   e:s.pen10k,  kind:"pen", tag:""},
+      {log:25000,   e:s.pen25k,  kind:"pen", tag:""},
+      {log:50000,   e:0.2,       kind:"pen", tag:""},
+      {log:100000,  e:0.1,       kind:"pen", tag:""},
+      {log:200000,  e:0.05,      kind:"pen", tag:""},
+      {log:500000,  e:0.02,      kind:"pen", tag:""},
+      {log:1000000, e:0.01,      kind:"pen", tag:""}
     ];
   }
   function Eat(x, ths){ var p=1; for(var i=0;i<ths.length;i++){ if(ths[i].log<=x+1e-9) p*=ths[i].e; } return p; }
@@ -471,7 +501,7 @@
   var $=function(id){return document.getElementById(id);};
   var singMult=$("singMult"), curAtom=$("curAtom"), localSpeed=$("localSpeed"), localSpeedOn=$("localSpeedOn"),
       relic69=$("relic69"), singCnt=$("singCnt"), virus=$("virus"),
-      rn126=$("rn126"), rn127=$("rn127"), rn128=$("rn128"), rn128chk=$("rn128chk"),
+      rn126=$("rn126"), rn127=$("rn127"), rn156=$("rn156"), pen10k=$("pen10k"), pen25k=$("pen25k"), rank30=$("rank30"), rn128=$("rn128"), rn128chk=$("rn128chk"),
       tree31=$("tree31"), tree32=$("tree32"), tree62=$("tree62"),
       tree31ov=$("tree31ov"), tree32ov=$("tree32ov"), tree62ov=$("tree62ov"), otherPen=$("otherPen"),
       singSel=$("singSel"), singReq=$("singReq"), tgtAtom=$("tgtAtom"),
@@ -523,17 +553,18 @@
     var sc=parseFloat(singCnt.value); if(!isFinite(sc)||sc<0) sc=1.0;
     var vir = virus.checked ? 1.02 : 0.02;
     var op=parseFloat(otherPen.value); if(!isFinite(op)||op<0) op=1.0;
-    // 上書き欄が空でなければゲーム表示の実効指数を直接使用。空なら base/(2−x)。
+    // 上書き欄が空なら Wiki のツリー弱化式を使用。
     function treeEff(ovEl, baseDef, xEl){
       var ov=(ovEl.value||"").trim();
       if(ov!==""){ var v=parseFloat(ov); if(isFinite(v)&&v>=0) return Math.min(1,v); }
-      var x=parseFloat(xEl.value); if(!isFinite(x)||x<1) x=1; var d=2-x; return d<=0?1:Math.min(1, baseDef/d);
+      var x=parseFloat(xEl.value); if(!isFinite(x)||x<1) x=1; return 1 / (1 + (1 / baseDef - 1) / x);
     }
-    var t31=treeEff(tree31ov, 0.12,  tree31);
+    function penValue(el){ var v=parseFloat(el.value); return el.value.trim()!=="" && isFinite(v) && v>=0 && v<=1 ? v : 0.1; }
+    var t31=treeEff(tree31ov, 1/8,  tree31);
     var t32=treeEff(tree32ov, 0.05,  tree32);
-    var t62=treeEff(tree62ov, 0.033, tree62);
+    var t62=treeEff(tree62ov, 1/30, tree62);
     var l128=parseInt(rn128.value,10); if(!isFinite(l128)||l128<0) l128=0; if(l128>10) l128=10;
-    return {relic69:r69, singCnt:sc, virus:vir, otherPen:op, rn126:rn126.checked, rn127:rn127.checked, rn128:l128,
+    return {relic69:r69, singCnt:sc, virus:vir, otherPen:op, rn126:rn126.checked, rn127:rn127.checked, rank30:rank30.checked, rn156:rn156.checked, pen10k:penValue(pen10k), pen25k:penValue(pen25k), rn128:l128,
             tree31:t31, tree32:t32, tree62:t62};
   }
   function targetLog(){
@@ -624,8 +655,8 @@
     });
   });
 
-  var FIELDS=["singMult","curAtom","localSpeed","relic69","singCnt","rn128","tree31","tree32","tree62","tree31ov","tree32ov","tree62ov","otherPen","tgtAtom","singSel"];
-  var CHECKS=["virus","localSpeedOn","rn126","rn127","rn128chk"];
+  var FIELDS=["singMult","curAtom","localSpeed","relic69","singCnt","rn128","tree31","tree32","tree62","tree31ov","tree32ov","tree62ov","pen10k","pen25k","otherPen","tgtAtom","singSel"];
+  var CHECKS=["virus","localSpeedOn","rn126","rn127","rank30","rn156","rn128chk"];
   function save(){
     try{
       var o={mode:mode, rateMode:rateMode, lang:LANG};
@@ -658,10 +689,11 @@
     L.push(ja?"[特異点 到達時間計算機 デバッグ]":"[Singularity Time Calculator debug]");
     L.push((ja?"特異点倍率=":"SingMult=")+singMult.value+(ja?"  現在アトム=":"  curAtom=")+curAtom.value+(ja?"  ローカル速度=":"  localSpeed=")+localSpeed.value+(localSpeedOn.checked?(ja?"(反映)":"(on)"):(ja?"(無視)":"(off)")));
     L.push((ja?"バフ: 特異点回数=":"Buffs: singCount=")+singCnt.value+(ja?"  遺物69=":"  relic69=")+relic69.value+(ja?"  ウィルスの昇華=":"  virus=")+(virus.checked?"1.02":"0.02"));
-    L.push((ja?"軽減: ":"Mit: ")+"RN126="+(rn126.checked?"ON":"OFF")+"  RN127="+(rn127.checked?"ON":"OFF")+"  RN128=Lv"+rn128.value
+    L.push((ja?"軽減: ":"Mit: ")+"RN126="+(rn126.checked?"ON":"OFF")+"  RN127="+(rn127.checked?"ON":"OFF")+"  Rank30="+(rank30.checked?"ON":"OFF")+"  RN128=Lv"+rn128.value
          +"  "+t("tagT31")+" x="+tree31.value+"(->"+s.tree31.toFixed(4)+")"
          +"  "+t("tagT32")+" x="+tree32.value+"(->"+s.tree32.toFixed(4)+")"
          +"  "+t("tagT62")+" x="+tree62.value+"(->"+s.tree62.toFixed(4)+")");
+    L.push("RN156="+(rn156.checked?"ON":"OFF")+"  1e10000=^"+s.pen10k+"  1e25000=^"+s.pen25k);
     L.push((ja?"目標: ":"Target: ")+(mode==="sing"?(t("singPre")+singSel.value):("atoms "+tgtAtom.value))+(ja?"  必要=":"  req=")+$("stReq").textContent);
     L.push("--- "+(ja?"結果":"result")+" ---");
     L.push((ja?"総時間=":"time=")+$("timeBig").textContent+"  ("+$("timeSub").textContent+")");
@@ -684,7 +716,7 @@
     else fallback();
   });
 
-  [singMult,curAtom,localSpeed,localSpeedOn,relic69,singCnt,virus,rn126,rn127,rn128,tree31,tree32,tree62,tree31ov,tree32ov,tree62ov,otherPen,singSel,tgtAtom].forEach(function(el){
+  [singMult,curAtom,localSpeed,localSpeedOn,relic69,singCnt,virus,rn126,rn127,rank30,rn156,pen10k,pen25k,rn128,tree31,tree32,tree62,tree31ov,tree32ov,tree62ov,otherPen,singSel,tgtAtom].forEach(function(el){
     el.addEventListener("input",update); el.addEventListener("change",update);
   });
 
