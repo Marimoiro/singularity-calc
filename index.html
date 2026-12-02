@@ -212,9 +212,8 @@
         <div class="ctl"><label class="tog"><input type="checkbox" id="rn157"><span class="sl"></span></label></div>
       </div>
       <div class="mrow">
-        <div class="t" data-i18n-html="pen10k"></div>
+        <div class="t"><span data-i18n-html="pen10k"></span><small><span data-i18n="effectiveExponent">実効指数</span>: ^<span id="pen10kResult">0.02</span></small></div>
         <div class="ctl"><input type="number" id="mit10k" value="1" min="1" step="any"><span class="u">/x</span></div>
-        <div class="ctl"><label data-i18n="treePen">ペナルティ</label><input type="number" id="pen10kov" value="" min="0" max="1" step="any" placeholder="auto"><span class="u">^</span></div>
       </div>
       <div class="mrow">
         <div class="t" data-i18n-html="pen25k"></div>
@@ -327,13 +326,13 @@
       rn128:'RN128：<b>1e10</b> ペナルティ弱化<small>指数 = 0.5 + 0.05×Lv（Lv10で無効）</small>',
       rn156:'RN156：<b>1e5000</b> ペナルティを1.1倍軽減',
       rn157:'RN157：<b>1e10000</b> ペナルティを1.2倍軽減',
-      pen10k:'<b>1e10000</b> ペナルティ軽減<small>青スパークの /x を入力。緩和なしは1。RN157との合成は暫定式。ペナルティ欄にゲーム表示を直接入力可能</small>',
+      pen10k:'<b>1e10000</b> ペナルティ軽減<small>青スパークの /x を入力。緩和なしは1。RN157との合成は暫定式</small>',
       pen25k:'<b>1e25000</b> ペナルティ軽減<small>イプシロンツリー A2 の軽減倍率。緩和なしは1。基礎指数 ^0.2、計算式は暫定</small>',
       rank30:'ランク30：<b>1.6e256</b> ペナルティを無効化',
       tree31:'ツリー3.1：<b>1.8e308</b> ペナルティ弱化<small>Lvではなくゲーム内の「/x」の値を入力（昇格など反映済み）。実効指数 = 1 / (1 + 7 / x)。または右のペナルティ欄にゲーム値を直接入力</small>',
       tree32:'ツリー3.2：<b>1e500</b> ペナルティ弱化<small>Lvではなくゲーム内の「/x」の値を入力（昇格など反映済み）。実効指数 = 1 / (1 + 19 / x)。または右のペナルティ欄にゲーム値を直接入力</small>',
       tree62:'ツリー6.2：<b>1e1000</b> ペナルティ弱化<small>Lvではなくゲーム内の「/x」の値を入力（昇格など反映済み）。実効指数 = 1 / (1 + 29 / x)。または右のペナルティ欄にゲーム値を直接入力</small>',
-      treeVal:"ツリーの値", treePen:"ペナルティ",
+      treeVal:"ツリーの値", treePen:"ペナルティ", effectiveExponent:"実効指数",
       otherPenL:'その他のペナルティ<small>アトム量1から常時 原子獲得量^この値（既定1＝効果なし）。用途に応じて手動で追加</small>',
       c4:"バフ（強化）",
       virusL:'進行7 ウィルスの昇華<small>達成で 原子獲得量^1.02、未達成は ^0.02（重ペナルティ）</small>',
@@ -388,13 +387,13 @@
       rn128:'RN128: weaken the <b>1e10</b> penalty<small>exp = 0.5 + 0.05×Lv (off at Lv10)</small>',
       rn156:'RN156: weaken the <b>1e5000</b> penalty by ×1.1',
       rn157:'RN157: weaken the <b>1e10000</b> penalty by ×1.2',
-      pen10k:'<b>1e10000</b> penalty reduction<small>Enter the Blue Spark /x value; 1 means none. RN157 combination is provisional. You can enter the in-game exponent directly.</small>',
+      pen10k:'<b>1e10000</b> penalty reduction<small>Enter the Blue Spark /x value; 1 means none. RN157 combination is provisional.</small>',
       pen25k:'<b>1e25000</b> penalty reduction<small>Epsilon Tree A2 reduction. 1 means none; base ^0.2. Formula provisional.</small>',
       rank30:'Rank 30: remove the <b>1.6e256</b> penalty',
       tree31:'Tree 3.1: weaken <b>1.8e308</b><small>enter the in-game "/x" value, not the level (ascensions are included). Eff. exp = 1 / (1 + 7 / x). Or type the game value in the Penalty box</small>',
       tree32:'Tree 3.2: weaken <b>1e500</b><small>enter the in-game "/x" value, not the level (ascensions are included). Eff. exp = 1 / (1 + 19 / x). Or type the game value in the Penalty box</small>',
       tree62:'Tree 6.2: weaken <b>1e1000</b><small>enter the in-game "/x" value, not the level (ascensions are included). Eff. exp = 1 / (1 + 29 / x). Or type the game value in the Penalty box</small>',
-      treeVal:"Tree value", treePen:"Penalty",
+      treeVal:"Tree value", treePen:"Penalty", effectiveExponent:"Effective exponent",
       otherPenL:'Other penalty<small>always from atom 1: atom gain ^this (default 1 = no effect). Add manually as needed</small>',
       c4:"Buffs",
       virusL:'Prog. 7 Viral Sublimation<small>done: atom gain ^1.02; not done: ^0.02 (heavy penalty)</small>',
@@ -509,7 +508,7 @@
   var $=function(id){return document.getElementById(id);};
   var singMult=$("singMult"), curAtom=$("curAtom"), localSpeed=$("localSpeed"), localSpeedOn=$("localSpeedOn"),
       relic69=$("relic69"), singCnt=$("singCnt"), virus=$("virus"),
-      rn126=$("rn126"), rn127=$("rn127"), rn156=$("rn156"), rn157=$("rn157"), pen10kov=$("pen10kov"), mit10k=$("mit10k"), mit25k=$("mit25k"), rank30=$("rank30"), rn128=$("rn128"), rn128chk=$("rn128chk"),
+      rn126=$("rn126"), rn127=$("rn127"), rn156=$("rn156"), rn157=$("rn157"), mit10k=$("mit10k"), mit25k=$("mit25k"), rank30=$("rank30"), rn128=$("rn128"), rn128chk=$("rn128chk"),
       tree31=$("tree31"), tree32=$("tree32"), tree62=$("tree62"),
       tree31ov=$("tree31ov"), tree32ov=$("tree32ov"), tree62ov=$("tree62ov"), otherPen=$("otherPen"),
       singSel=$("singSel"), singReq=$("singReq"), tgtAtom=$("tgtAtom"),
@@ -562,7 +561,7 @@
   }
   function updateTreePlaceholders(){
     var blue=parseFloat(mit10k.value); if(!isFinite(blue)||blue<1) blue=1;
-    pen10kov.placeholder=String(Number((1/(1+49/(blue*(rn157.checked?1.2:1)))).toPrecision(6)));
+    $("pen10kResult").textContent=String(Number((1/(1+49/(blue*(rn157.checked?1.2:1)))).toPrecision(6)));
     [[tree31ov,1/8,tree31],[tree32ov,1/20,tree32],[tree62ov,1/30,tree62]].forEach(function(row){
       row[0].placeholder=String(Number(treeAuto(row[1],row[2]).toPrecision(6)));
     });
@@ -583,11 +582,8 @@
     var t62=treeEff(tree62ov, 1/30, tree62);
     var blue=parseFloat(mit10k.value); if(!isFinite(blue)||blue<1) blue=1;
     var auto10k=1/(1+49/(blue*(rn157.checked?1.2:1)));
-    pen10kov.placeholder=String(Number(auto10k.toPrecision(6)));
-    var over10k=parseFloat(pen10kov.value);
-    var eff10k=pen10kov.value.trim()!=="" && isFinite(over10k) && over10k>=0 && over10k<=1 ? over10k : auto10k;
     var l128=parseInt(rn128.value,10); if(!isFinite(l128)||l128<0) l128=0; if(l128>10) l128=10;
-    return {relic69:r69, singCnt:sc, virus:vir, otherPen:op, rn126:rn126.checked, rn127:rn127.checked, rank30:rank30.checked, rn156:rn156.checked, pen10k:eff10k, pen25k:treeAuto(0.2,mit25k), rn128:l128,
+    return {relic69:r69, singCnt:sc, virus:vir, otherPen:op, rn126:rn126.checked, rn127:rn127.checked, rank30:rank30.checked, rn156:rn156.checked, pen10k:auto10k, pen25k:treeAuto(0.2,mit25k), rn128:l128,
             tree31:t31, tree32:t32, tree62:t62};
   }
   function targetLog(){
@@ -678,7 +674,7 @@
     });
   });
 
-  var FIELDS=["singMult","curAtom","localSpeed","relic69","singCnt","rn128","tree31","tree32","tree62","tree31ov","tree32ov","tree62ov","mit10k","mit25k","pen10kov","otherPen","tgtAtom","singSel"];
+  var FIELDS=["singMult","curAtom","localSpeed","relic69","singCnt","rn128","tree31","tree32","tree62","tree31ov","tree32ov","tree62ov","mit10k","mit25k","otherPen","tgtAtom","singSel"];
   var CHECKS=["virus","localSpeedOn","rn126","rn127","rank30","rn156","rn157","rn128chk"];
   function save(){
     try{
@@ -698,7 +694,6 @@
         var v=Number(o[pair[0]]);
         if(o[pair[1]]==null && o[pair[0]]!=null && o[pair[0]]!=="" && v>=pair[2] && v<1) $(pair[1]).value=String((1/pair[2]-1)*v/(1-v));
       });
-      if(o.pen10kov==null && o.pen10k!=null && o.pen10k!=="") pen10kov.value=o.pen10k;
       CHECKS.forEach(function(id){ if(o[id]!=null && $(id)) $(id).checked=o[id]; });
       if(o.rateMode){ rateMode=o.rateMode;
         document.querySelectorAll("#rateSeg button").forEach(function(x){x.classList.toggle("on",x.dataset.rate===rateMode);});
@@ -745,7 +740,7 @@
     else fallback();
   });
 
-  [singMult,curAtom,localSpeed,localSpeedOn,relic69,singCnt,virus,rn126,rn127,rank30,rn156,rn157,pen10kov,mit10k,mit25k,rn128,tree31,tree32,tree62,tree31ov,tree32ov,tree62ov,otherPen,singSel,tgtAtom].forEach(function(el){
+  [singMult,curAtom,localSpeed,localSpeedOn,relic69,singCnt,virus,rn126,rn127,rank30,rn156,rn157,mit10k,mit25k,rn128,tree31,tree32,tree62,tree31ov,tree32ov,tree62ov,otherPen,singSel,tgtAtom].forEach(function(el){
     el.addEventListener("input",update); el.addEventListener("change",update);
   });
 
